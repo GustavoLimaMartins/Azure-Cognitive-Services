@@ -1,19 +1,49 @@
-# Azure Cognitive Services - Detecção de Rostos
+# Azure Cognitive Services - Suite Completa
 
-Projeto de detecção de rostos em imagens utilizando **Azure Face API**, um serviço de Inteligência Artificial da Microsoft para reconhecimento facial.
+Suite de projetos utilizando **Azure Cognitive Services** da Microsoft para diferentes tarefas de IA e processamento de dados.
 
-## 📋 Sobre o Projeto
+## 🎯 Serviços Integrados
 
-Este projeto utiliza a **Azure Cognitive Services - Face API** para:
-- Detectar rostos em imagens
-- Extrair atributos faciais (óculos, oclusão, acessórios, desfoque, exposição, ruído)
-- Desenhar retângulos em torno dos rostos detectados
-- Salvar a imagem processada
+Este repositório integra os seguintes serviços do Azure:
+
+1. **Face API** - Detecção e análise de rostos em imagens
+2. **Computer Vision** - Análise avançada de imagens e detecção de objetos
+3. **Speech Services** - Conversão de fala para texto e texto para fala
+4. **Azure Cognitive Search** - Busca e indexação inteligente de dados
+5. **Azure Key Vault** - Gerenciamento seguro de credenciais
+
+## 📋 Estrutura do Projeto
+
+```
+Azure-Cognitive-Services/
+├── facial-detection/          # Face API - Detecção de rostos
+│   ├── detect_faces.py
+│   └── .env
+├── computer-vision/           # Computer Vision API - Análise de imagens
+│   ├── object_detection.py
+│   └── .env
+├── cognitive-speech/          # Speech Services - Processamento de áudio
+│   ├── speech_to_text.py
+│   ├── text_to_speech.py
+│   ├── translate.py
+│   ├── get_secret.py
+│   ├── audio/
+│   └── .env
+├── cognitive-search/          # Azure Cognitive Search
+│   ├── search.py
+│   └── .env
+└── requirements.txt
+```
 
 ## 🔧 Requisitos
 
 - Python 3.8+
-- Conta Microsoft Azure com acesso ao serviço Face API
+- Conta Microsoft Azure com os seguintes serviços:
+  - Face API
+  - Computer Vision
+  - Speech Services
+  - Cognitive Search
+  - Key Vault (opcional, para gerenciamento seguro de credenciais)
 - Variáveis de ambiente configuradas
 
 ## 📦 Instalação
@@ -52,47 +82,46 @@ pip install -r requirements.txt
 
 ## 🔐 Configuração da Azure
 
-### Passo 1: Crie um arquivo `.env`
+### Arquivo `.env`
 
-Na raiz do projeto, crie um arquivo chamado `.env` com as suas credenciais:
+Crie um arquivo `.env` na raiz do projeto com as suas credenciais:
 
 ```env
-azure_key=SEU_AZURE_KEY_AQUI
+# Face API
+azure_key=SEU_FACE_API_KEY
 azure_endpoint=https://SEU_REGION.api.cognitive.microsoft.com/
 azure_region=SEU_REGION
+
+# Cognitive Search
+search_service_name=SEU_SEARCH_SERVICE_NAME
+search_api_key=SEU_SEARCH_API_KEY
+search_index_name=SEU_SEARCH_INDEX_NAME
 ```
 
-### Passo 2: Obtenha as credenciais da Azure
+---
 
-1. Acesse o [Portal Azure](https://portal.azure.com)
-2. Crie um recurso **Face API** (Cognitive Services)
-3. Copie a chave de acesso e o endpoint
-4. Anote a região (ex: eastus, westeurope, etc.)
+## 🚀 Serviços em Detalhes
 
-## 🚀 Como Usar
+### 1. 👤 Face API - Detecção de Rostos
 
-Execute o script principal:
+**Localização:** `facial-detection/detect_faces.py`
 
+**Funcionalidades:**
+- Detecção de rostos em imagens
+- Extração de atributos faciais (óculos, oclusão, acessórios, desfoque, exposição, ruído)
+- Desenho de retângulos marcando os rostos
+- Suporte a imagens via URL
+
+**Como usar:**
 ```bash
-python detect_faces.py
+python facial-detection/detect_faces.py
 ```
 
-### O que o script faz:
+**Saída:**
+- Console: JSON com dados dos rostos detectados
+- Arquivo: `detected_faces.jpg` com retângulos marcando os rostos
 
-1. Conecta-se à Azure Face API
-2. Faz upload de uma imagem (via URL)
-3. Detecta todos os rostos na imagem
-4. Extrai atributos faciais
-5. Desenha retângulos vermelhos ao redor dos rostos
-6. Exibe a imagem processada
-7. Salva o resultado como `detected_faces.jpg`
-
-## 🎨 Saída
-
-- **Console**: JSON com dados dos rostos detectados (coordenadas, atributos, etc.)
-- **Imagem**: `detected_faces.jpg` com retângulos marcando os rostos
-
-### Exemplo de saída JSON:
+**Exemplo de resposta:**
 ```json
 [
   {
@@ -106,68 +135,296 @@ python detect_faces.py
     "faceAttributes": {
       "glasses": "NoGlasses",
       "occlusion": {...},
-      "blur": {...},
-      ...
+      "blur": {...}
     }
   }
 ]
 ```
 
+**Documentação:**
+- [Azure Face API](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity)
+- [Modelos de Detecção](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concepts/face-detection-model-selection)
+
+---
+
+### 2. 🖼️ Computer Vision - Análise de Imagens
+
+**Localização:** `computer-vision/object_detection.py`
+
+**Funcionalidades:**
+- Detecção de objetos em imagens
+- Leitura de texto (OCR)
+- Análise de tags e categorias
+- Detecção de pessoas
+- Geração de crops inteligentes
+- Suporte a múltiplos idiomas
+
+**Como usar:**
+```bash
+python computer-vision/object_detection.py
+```
+
+**Recursos disponíveis:**
+- `VisualFeatures.TAGS` - Tags das imagens
+- `VisualFeatures.OBJECTS` - Detecção de objetos
+- `VisualFeatures.READ` - OCR (leitura de texto)
+- `VisualFeatures.PEOPLE` - Detecção de pessoas
+- `VisualFeatures.SMART_CROPS` - Crops inteligentes
+
+**Documentação:**
+- [Azure Computer Vision](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview)
+- [Image Analysis API](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-tagging-images)
+
+---
+
+### 3. 🎤 Speech Services - Processamento de Áudio
+
+**Localização:** `cognitive-speech/`
+
+#### 3.1 Speech-to-Text (Fala para Texto)
+**Arquivo:** `speech_to_text.py`
+
+```bash
+python cognitive-speech/speech_to_text.py
+```
+
+**Funcionalidades:**
+- Reconhecimento de fala em tempo real
+- Suporte a múltiplos idiomas (configurado para pt-BR)
+- Processamento de arquivos de áudio
+- Retorno de texto transcrito
+
+**Configuração:**
+```python
+speech_config.speech_recognition_language = "pt-BR"
+```
+
+#### 3.2 Text-to-Speech (Texto para Fala)
+**Arquivo:** `text_to_speech.py`
+
+```bash
+python cognitive-speech/text_to_speech.py
+```
+
+**Funcionalidades:**
+- Síntese de fala natural
+- Múltiplas vozes disponíveis
+- Suporte a múltiplos idiomas
+- Saída em arquivo de áudio WAV
+
+**Configuração:**
+```python
+speech_config.speech_synthesis_voice_name = "pt-BR-LeilaNeural"
+```
+
+#### 3.3 Tradução de Texto
+**Arquivo:** `translate.py`
+
+```bash
+python cognitive-speech/translate.py
+```
+
+**Funcionalidades:**
+- Tradução entre idiomas
+- Integração com Speech Services
+
+#### 3.4 Gerenciamento Seguro de Credenciais
+**Arquivo:** `get_secret.py`
+
+Utiliza **Azure Key Vault** para armazenar e recuperar credenciais de forma segura.
+
+**Documentação:**
+- [Azure Speech Services](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/)
+- [Speech-to-Text](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text)
+- [Text-to-Speech](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech)
+
+---
+
+### 4. 🔍 Azure Cognitive Search - Busca Inteligente
+
+**Localização:** `cognitive-search/search.py`
+
+**Funcionalidades:**
+- Criação de índices de busca
+- Upload de documentos
+- Busca com queries
+- Filtros avançados (OData)
+- Busca full-text
+- Indexação de dados estruturados
+
+**Como usar:**
+
+```bash
+python cognitive-search/search.py
+```
+
+**Operações disponíveis:**
+
+1. **Criar índice:**
+```python
+create_search_index()
+```
+
+2. **Upload de documentos:**
+```python
+upload_documents()
+```
+
+3. **Busca simples:**
+```python
+search_documents_with_query("Product 1")
+```
+
+4. **Busca com filtros:**
+```python
+search_documents_with_filter("*", "metadata/price gt 20")
+```
+
+**Sintaxe de Filtros OData:**
+- Comparadores: `eq`, `ne`, `gt`, `lt`, `ge`, `le`
+- Operadores: `and`, `or`, `not`
+- Strings: Use aspas simples `'valor'`
+- Campos complexos: `metadata/price`
+
+**Exemplo de filtro:**
+```python
+"metadata/category eq 'Electronics' and metadata/price lt 50"
+```
+
+**Documentação:**
+- [Azure Cognitive Search](https://learn.microsoft.com/en-us/azure/search/)
+- [OData Filter Syntax](https://learn.microsoft.com/en-us/azure/search/search-query-odata-syntax-reference)
+- [Python SDK](https://learn.microsoft.com/en-us/python/api/overview/azure/search-documents-readme)
+
+---
+
+### 5. 🔐 Azure Key Vault - Gerenciamento de Segredos
+
+**Integrado em:** `cognitive-speech/get_secret.py`
+
+**Funcionalidades:**
+- Armazenamento seguro de credenciais
+- Acesso controlado a segredos
+- Auditoria de acesso
+- Rotação de chaves
+
+**Como usar com Key Vault:**
+
+```python
+from get_secret import VariablesManagement
+
+secrets = VariablesManagement()
+api_key = secrets.KEY
+region = secrets.REGION
+```
+
+**Documentação:**
+- [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/)
+- [Python SDK](https://learn.microsoft.com/en-us/python/api/overview/azure/keyvault-secrets-readme)
+
+---
+
 ## ⚠️ Troubleshooting
 
 ### Erro: "Feature is not supported, missing approval for Identification,Verification"
 
-Este erro ocorre quando sua conta Azure não tem acesso às funcionalidades de identificação/verificação.
+**Causa:** Sua conta Azure não tem acesso às funcionalidades de identificação/verificação.
 
 **Solução:**
 - Solicite acesso em: [aka.ms/facerecognition](https://aka.ms/facerecognition)
-- Enquanto isso, use apenas detecção básica (sem `returnFaceId`)
+- Use apenas detecção básica (sem `returnFaceId`)
 
 ### Erro: "OSError: cannot write mode P as JPEG"
 
-A imagem baixada está em modo paleta. O script já converte automaticamente para RGB antes de salvar.
+**Causa:** A imagem está em modo paleta.
+
+**Solução:** O código já converte automaticamente para RGB antes de salvar.
 
 ### Erro: "credentials not set in .env"
 
-Verifique:
+**Verificar:**
 - Se o arquivo `.env` existe na raiz do projeto
 - Se as variáveis estão preenchidas corretamente
 - Se não há espaços em branco extras
 
-## 📚 Referências
+### Erro: "Invalid expression: Syntax error" no Cognitive Search
 
-- [Azure Face API Documentation](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity)
-- [Modelos de Detecção](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concepts/face-detection-model-selection)
+**Causa:** Sintaxe incorreta no filtro OData.
+
+**Soluções:**
+- Use aspas simples para strings: `'valor'` em vez de `"valor"`
+- Não inclua `$filter=` no filtro, apenas a expressão
+- Certifique-se que o campo é filtrável (add `filterable=True` no schema)
+
+### Erro: "ResourceNotFound" ao deletar índice
+
+**Causa:** O índice não existe.
+
+**Solução:** Tente criar um novo índice.
+
+---
+
+## 📚 Referências Gerais
+
+- [Azure AI Services](https://learn.microsoft.com/en-us/azure/ai-services/)
+- [Azure SDK for Python](https://learn.microsoft.com/en-us/python/api/overview/azure/)
 - [Python Requests Library](https://docs.python-requests.org/)
 - [Pillow (PIL)](https://pillow.readthedocs.io/)
+
+---
 
 ## 💡 Dicas
 
 - **Teste com diferentes URLs**: Experimente com diferentes imagens para testar a robustez
-- **Atributos disponíveis**: Customize os atributos faciais solicitados no parâmetro `returnFaceAttributes`
-- **Modelos**: Use `detection_03` para melhor performance e `recognition_04` para reconhecimento
+- **Customize atributos**: Modifique `returnFaceAttributes` para extrair diferentes atributos
+- **Use os modelos corretos**: `detection_03` para melhor performance
+- **Filtros complexos**: Combine múltiplos filtros com `and`/`or` no Cognitive Search
+- **Armazene credenciais**: Use Key Vault em produção em vez de `.env`
+
+---
 
 ## 📝 Dependências
 
-- `requests`: Para requisições HTTP
-- `Pillow`: Para manipulação de imagens
-- `python-dotenv`: Para carregar variáveis de ambiente
+```
+azure-ai-vision-imageanalysis==1.0.0
+azure-cognitiveservices-speech==1.50.0
+azure-search-documents==12.0.0
+azure-core==1.41.0
+azure-identity==1.25.3
+azure-keyvault-secrets==4.11.0
+python-dotenv==1.2.2
+requests==2.34.2
+Pillow==12.2.0
+```
+
+---
 
 ## 🔒 Segurança
 
 ⚠️ **Nunca commit** seu arquivo `.env` no repositório!
 
-Adicione ao `.gitignore`:
+**Adicione ao `.gitignore`:**
 ```
 .env
 .venv/
 *.jpg
+*.wav
 __pycache__/
+.pytest_cache/
+*.pyc
 ```
+
+**Boas práticas:**
+- Use Azure Key Vault em produção
+- Nunca compartilhe chaves de API
+- Rotacione as chaves regularmente
+- Use identidades gerenciadas quando possível
+
+---
 
 ## 👤 Autor
 
-Projeto desenvolvido para aprender Azure Cognitive Services.
+Projeto desenvolvido para aprender Azure Cognitive Services na Pós-Tech.
 
 ## 📄 Licença
 
